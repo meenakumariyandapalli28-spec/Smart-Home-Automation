@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Automation - Animated</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #fff);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    color: #004d40;
+    margin-bottom: 20px;
+  }
+
+  .house {
+    display: grid;
+    grid-template-areas:
+      "bed1 bed2 kitchen"
+      "hall hall hall";
+    gap: 15px;
+    width: 90%;
+    max-width: 1200px;
+  }
+
+  .room {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 15px;
+    transition: 0.3s;
+  }
+
+  .room:hover {
+    transform: translateY(-4px);
+  }
+
+  #bedroom1 { grid-area: bed1; }
+  #bedroom2 { grid-area: bed2; }
+  #kitchen { grid-area: kitchen; }
+  #hall { grid-area: hall; }
+
+  .room h2 {
+    text-align: center;
+    color: #00796b;
+    margin: 5px 0;
+  }
+
+  .enter-switch {
+    background: #bbdefb;
+    border-radius: 10px;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  button {
+    border: none;
+    border-radius: 15px;
+    padding: 6px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button.on {
+    background: #4caf50;
+    color: #fff;
+  }
+
+  button.off {
+    background: #e53935;
+    color: #fff;
+  }
+
+  .devices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .device {
+    background: #f1f8e9;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    width: 90px;
+    transition: 0.3s;
+  }
+
+  .device img {
+    width: 45px;
+    height: 45px;
+    display: block;
+    margin: 0 auto 5px;
+    filter: grayscale(1);
+    transition: 0.3s;
+  }
+
+  .device.on img {
+    filter: none;
+  }
+
+  /* Bulb glowing - bright blue */
+.device.on#bedroom1-light img,
+.device.on#bedroom2-light img,
+.device.on#kitchen-light img,
+.device.on#hall-light img {
+  filter: drop-shadow(0 0 45px #85020d) brightness(2.5);
+}
+
+
+  /* Fan rotation animation */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .device.on[id*='fan'] img {
+    animation: spin 1s linear infinite;
+    filter: drop-shadow(0 0 10px lightblue);
+  }
+
+  /* AC cooling animation */
+  .device.on[id*='ac'] img {
+    filter: drop-shadow(0 0 12px cyan);
+  }
+
+  /* TV glowing screen */
+  .device.on[id*='tv'] img {
+    filter: drop-shadow(0 0 12px lime);
+  }
+
+  /* Fridge blue glow */
+  .device.on[id*='fridge'] img {
+    filter: drop-shadow(0 0 10px lightblue);
+  }
+
+  /* Exhaust fan rotation */
+  .device.on[id*='exhaust'] img {
+    animation: spin 1s linear infinite;
+    filter: drop-shadow(0 0 10px gray);
+  }
+
+  .sensor {
+    text-align: center;
+    font-size: 13px;
+    color: #616161;
+    margin-top: 5px;
+  }
+
+  @media(max-width: 800px){
+    .house {
+      grid-template-areas:
+        "bed1"
+        "bed2"
+        "kitchen"
+        "hall";
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🏡 Smart Home Automation Dashboard</h1>
+
+<div class="house">
+  <!-- Bedroom 1 -->
+  <div class="room" id="bedroom1">
+    <h2>Bedroom 1</h2>
+    <div class="enter-switch">
+      <span>Enter Room</span>
+      <button id="bedroom1-enter" class="off" onclick="toggleEntry('bedroom1')">OFF</button>
+    </div>
+    <div class="devices">
+      <div class="device off" id="bedroom1-fan">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png">
+        Fan <br>
+        <button onclick="toggleDevice('bedroom1','fan')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="bedroom1-light">
+        <img src="https://cdn-icons-png.flaticon.com/512/702/702814.png">
+        Light <br>
+        <button onclick="toggleDevice('bedroom1','light')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="bedroom1-ac">
+        <img src="https://cdn-icons-png.flaticon.com/512/3076/3076639.png">
+        AC <br>
+        <button onclick="toggleDevice('bedroom1','ac')" class="off">OFF</button>
+      </div>
+    </div>
+    <div class="sensor">🌡 Temp: 26°C | 💧 Humidity: 60%</div>
+  </div>
+
+  <!-- Bedroom 2 -->
+  <div class="room" id="bedroom2">
+    <h2>Bedroom 2</h2>
+    <div class="enter-switch">
+      <span>Enter Room</span>
+      <button id="bedroom2-enter" class="off" onclick="toggleEntry('bedroom2')">OFF</button>
+    </div>
+    <div class="devices">
+      <div class="device off" id="bedroom2-fan">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png">
+        Fan <br>
+        <button onclick="toggleDevice('bedroom2','fan')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="bedroom2-light">
+        <img src="https://cdn-icons-png.flaticon.com/512/702/702814.png">
+        Light <br>
+        <button onclick="toggleDevice('bedroom2','light')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="bedroom2-ac">
+        <img src="https://cdn-icons-png.flaticon.com/512/3076/3076639.png">
+        AC <br>
+        <button onclick="toggleDevice('bedroom2','ac')" class="off">OFF</button>
+      </div>
+    </div>
+    <div class="sensor">🌡 Temp: 25°C | 💧 Humidity: 55%</div>
+  </div>
+
+  <!-- Kitchen -->
+  <div class="room" id="kitchen">
+    <h2>Kitchen</h2>
+    <div class="enter-switch">
+      <span>Enter Room</span>
+      <button id="kitchen-enter" class="off" onclick="toggleEntry('kitchen')">OFF</button>
+    </div>
+    <div class="devices">
+      <div class="device off" id="kitchen-light">
+        <img src="https://cdn-icons-png.flaticon.com/512/702/702814.png">
+        Light <br>
+        <button onclick="toggleDevice('kitchen','light')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="kitchen-exhaust">
+        <img src="https://cdn-icons-png.flaticon.com/512/1076/1076372.png">
+        Exhaust <br>
+        <button onclick="toggleDevice('kitchen','exhaust')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="kitchen-fridge">
+        <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png">
+        Fridge <br>
+        <button onclick="toggleDevice('kitchen','fridge')" class="off">OFF</button>
+      </div>
+    </div>
+    <div class="sensor">💨 Smoke: Normal</div>
+  </div>
+
+  <!-- Hall -->
+  <div class="room" id="hall">
+    <h2>Hall</h2>
+    <div class="enter-switch">
+      <span>Enter Room</span>
+      <button id="hall-enter" class="off" onclick="toggleEntry('hall')">OFF</button>
+    </div>
+    <div class="devices">
+      <div class="device off" id="hall-fan">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png">
+        Fan <br>
+        <button onclick="toggleDevice('hall','fan')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="hall-light">
+        <img src="https://cdn-icons-png.flaticon.com/512/702/702814.png">
+        Light <br>
+        <button onclick="toggleDevice('hall','light')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="hall-tv">
+        <img src="https://cdn-icons-png.flaticon.com/512/4185/4185803.png">
+        TV <br>
+        <button onclick="toggleDevice('hall','tv')" class="off">OFF</button>
+      </div>
+      <div class="device off" id="hall-fridge">
+        <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png">
+        Fridge <br>
+        <button onclick="toggleDevice('hall','fridge')" class="off">OFF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDevice(room, device){
+  const dev = document.getElementById(`${room}-${device}`);
+  const btn = dev.querySelector('button');
+  const isOn = dev.classList.contains('on');
+
+  if (isOn){
+    dev.classList.remove('on');
+    dev.classList.add('off');
+    btn.textContent = 'OFF';
+    btn.className = 'off';
+  } else {
+    dev.classList.add('on');
+    dev.classList.remove('off');
+    btn.textContent = 'ON';
+    btn.className = 'on';
+  }
+}
+
+function toggleEntry(room){
+  const btn = document.getElementById(`${room}-enter`);
+  const isOn = btn.classList.contains('on');
+  const devices = document.querySelectorAll(`#${room} .device`);
+
+  if (!isOn){
+    btn.classList.remove('off');
+    btn.classList.add('on');
+    btn.textContent = 'ON';
+    devices.forEach(dev=>{
+      if (dev.id.includes('fan') || dev.id.includes('light')){
+        dev.classList.add('on');
+        dev.classList.remove('off');
+        const b = dev.querySelector('button');
+        b.textContent = 'ON';
+        b.className = 'on';
+      }
+    });
+  } else {
+    btn.classList.remove('on');
+    btn.classList.add('off');
+    btn.textContent = 'OFF';
+    devices.forEach(dev=>{
+      dev.classList.remove('on');
+      dev.classList.add('off');
+      const b = dev.querySelector('button');
+      b.textContent = 'OFF';
+      b.className = 'off';
+    });
+  }
+}
+</script>
+</body>
+</html>
